@@ -23,7 +23,7 @@ import { valideraForKlarmarkering, valideraForSpara } from "../utils/validering"
 import { hamtaAuthorization } from "../utils/bearerToken";
 import { INGA_ERSATTNINGAR, INGEN_HANDLAGGNING, OBEHORIG } from "../meddelanden";
 import { Beslutsutfall, KlarmarkeraResultat, Kommuniceringsutfall } from "../types";
-import type { ErsattningRad, KommuniceringFormular } from "../types";
+import type { ErsattningRad, KommuniceringFormular, Kund } from "../types";
 
 // `authorization` is the logged-in handläggare's token from the portal
 // (PORT-FR-03.6): the full Authorization header value, sent unchanged on every
@@ -68,6 +68,17 @@ async function flyttaFokusTillFel(): Promise<void> {
 const kundNamn = computed(() =>
   [store.kund?.fornamn, store.kund?.efternamn].filter(Boolean).join(" "),
 );
+
+const KON_TEXT: Record<NonNullable<Kund["kon"]>, string> = {
+  MAN: "Man",
+  KVINNA: "Kvinna",
+};
+
+/** Empty when the BFF sends no kön, so the field is left out rather than blank. */
+const kundKon = computed(() => {
+  const kon = store.kund?.kon;
+  return kon ? (KON_TEXT[kon] ?? kon) : "";
+});
 
 const BESLUTSUTFALL_ALTERNATIV = [
   { value: Beslutsutfall.JA, label: "Bifall" },
@@ -288,10 +299,16 @@ onBeforeUnmount(() => {
     </f-message-box>
 
     <template v-if="visaFormular">
-      <f-static-field v-if="kundNamn">
-        <template #label>Kund</template>
-        <template #default>{{ kundNamn }}</template>
-      </f-static-field>
+      <div v-if="kundNamn || kundKon" class="kommunicering__rad">
+        <f-static-field v-if="kundNamn">
+          <template #label>Kund</template>
+          <template #default>{{ kundNamn }}</template>
+        </f-static-field>
+        <f-static-field v-if="kundKon">
+          <template #label>Kön</template>
+          <template #default>{{ kundKon }}</template>
+        </f-static-field>
+      </div>
 
       <f-validation-form @submit="handleKlarmarkera">
         <template #error-message>

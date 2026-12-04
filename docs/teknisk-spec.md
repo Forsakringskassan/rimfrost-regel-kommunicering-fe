@@ -13,7 +13,7 @@ src/
 ├── index.ts                         # init() för värdapplikationen
 ├── main.ts                          # Fristående utvecklingsläge
 ├── components/
-│   └── Kommunicering.vue            # Kund, ersättningar, motivering, Spara/Klarmarkera
+│   └── Kommunicering.vue            # Kund (namn, kön), ersättningar, motivering, Spara/Klarmarkera
 ├── config/env.ts                    # Bygg- och körtidskonfiguration
 ├── config/validation.ts             # Registrerar FKUI:s validerare
 ├── stores/KommuniceringStore.ts     # Pinia: kund, fel-, ladd- och sparstatus

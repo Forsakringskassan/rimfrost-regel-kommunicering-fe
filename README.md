@@ -115,7 +115,7 @@ Every call sends the `Authorization` header: the portal's `authorization` prop u
 
 | Method | Path | Body | Purpose |
 |---|---|---|---|
-| GET | `/api/task/{handlaggningId}` | | Load kund and ersättningar |
+| GET | `/api/task/{handlaggningId}` | | Load kund (namn, kön) and ersättningar |
 | PATCH | `/api/task/{handlaggningId}` | `{ersattningar, motivering}` | Save ersättningar and motivering |
 | PATCH | `/api/task/{handlaggningId}/kommuniceringsutfall` | `{utfall}` | Register the outcome of the kommunicering |
 | POST | `/api/task/{handlaggningId}/done` | none | Complete the task |

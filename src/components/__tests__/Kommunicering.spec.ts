@@ -50,6 +50,47 @@ describe("Kommunicering", () => {
     expect(wrapper.text()).toContain("2026-10-01 – 2026-10-03");
   });
 
+  it("shows the kund's kön from the BFF (DBG-FR-05.1)", async () => {
+    stubFetch(mockResponse({ body: underlag() }));
+    const wrapper = montera();
+    await flushPromises();
+
+    expect(wrapper.text()).toContain("Kön");
+    expect(wrapper.text()).toContain("Kvinna");
+  });
+
+  it("shows Man for kön MAN", async () => {
+    stubFetch(
+      mockResponse({
+        body: { ...underlag(), kund: { fornamn: "Test", efternamn: "Testsson", kon: "MAN" } },
+      }),
+    );
+    const wrapper = montera();
+    await flushPromises();
+
+    expect(wrapper.text()).toContain("Man");
+    expect(wrapper.text()).not.toContain("Kvinna");
+  });
+
+  it("leaves out Kön when the BFF sends none, and still shows the kund", async () => {
+    stubFetch(
+      mockResponse({ body: { ...underlag(), kund: { fornamn: "Test", efternamn: "Testsson" } } }),
+    );
+    const wrapper = montera();
+    await flushPromises();
+
+    expect(wrapper.text()).toContain("Test Testsson");
+    expect(wrapper.text()).not.toContain("Kön");
+  });
+
+  it("shows Kön even when the BFF sends no namn", async () => {
+    stubFetch(mockResponse({ body: { ...underlag(), kund: { kon: "KVINNA" } } }));
+    const wrapper = montera();
+    await flushPromises();
+
+    expect(wrapper.text()).toContain("Kvinna");
+  });
+
   it("shows the ersättning read-only until Ändra is clicked", async () => {
     stubFetch(mockResponse({ body: underlag() }));
     const wrapper = montera();
