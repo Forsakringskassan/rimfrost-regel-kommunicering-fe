@@ -4,7 +4,8 @@ import { HAMTNING_MISSLYCKADES, OBEHORIG } from "../meddelanden";
 import type { GetDataResponse } from "../types";
 
 /**
- * Waits before each new try after a 403, rising, 10 s in all (KOMF-FR-01.8).
+ * Waits before each new try after a 403, rising, 10 s in all between the tries
+ * (the calls themselves come on top) (KOMF-FR-01.8).
  * Right after a tilldelning the rule service has not yet heard of it from OUL
  * (over Kafka) and answers 403 until it has; seconds later the same call goes
  * through. A 403 that outlasts these waits is a real one.
@@ -58,6 +59,8 @@ export async function fetchKommunicering(
       if (response.status !== 403 || signal?.aborted) {
         break;
       }
+      // The refused body is never read; let it go before trying again.
+      response.body?.cancel().catch(() => {});
       await vanta(vantetid, signal);
       if (signal?.aborted) {
         return null;

@@ -1,4 +1,5 @@
 import { flushPromises } from "@vue/test-utils";
+import { FLoader } from "@fkui/vue";
 import { describe, expect, it, vi } from "vitest";
 import { useKommuniceringStore } from "../../stores/KommuniceringStore";
 import {
@@ -133,6 +134,9 @@ describe("Kommunicering", () => {
       await vi.advanceTimersByTimeAsync(0);
 
       expect(useKommuniceringStore().loading).toBe(true);
+      expect(wrapper.findAllComponents(FLoader).some((loader) => loader.props("show"))).toBe(
+        true,
+      );
       expect(wrapper.text()).not.toContain("behörighet");
       expect(knapp(wrapper, "Spara")).toBeUndefined();
 

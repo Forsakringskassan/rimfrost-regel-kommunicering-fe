@@ -129,7 +129,7 @@ Gäller både `PATCH .../kommuniceringsutfall` och `POST .../done`.
 
 401 och 403 ger samma besked om behörighet även vid hämtning och sparande, med ett undantag:
 får hämtningen av uppgiften 403 försöker `fetchKommunicering` igen efter 0,5, 1, 2, 3 och 3,5 s
-(totalt 10 s, `VANTETIDER_VID_403_MS`) och visar laddningsindikatorn under tiden. Direkt efter en
+(totalt 10 s väntan mellan försöken, `VANTETIDER_VID_403_MS`) och visar laddningsindikatorn under tiden. Direkt efter en
 tilldelning svarar regeltjänsten 403 tills tilldelningen har nått den från OUL via Kafka
 (KOMF-FR-01.8). 401 visas direkt. BFF:n skickar vidare
 regeltjänstens statuskod, men övriga koder, t.ex. 404 och 422, visas än så länge som generellt fel.
