@@ -33,6 +33,11 @@ handläggarportalen.
   formulär.
 - **KOMF-FR-01.5** Om ingen handläggning anges ska ett felmeddelande visas och inget formulär.
 - **KOMF-FR-01.6** Handläggaren ska kunna öppna en hjälptext som beskriver uppgiften.
+- **KOMF-FR-01.8** Om hämtningen av uppgiften nekas med 403 ska gränssnittet försöka igen med
+  stigande intervall i upp till 10 s och under tiden visa att uppgiften laddas, eftersom
+  regeltjänsten kan neka direkt efter en tilldelning innan den har fått tilldelningen från OUL.
+  Består 403 efter 10 s visas beskedet om behörighet. 401 visas direkt, utan nya försök.
+  (DBG-FR-08.1, DBG-FR-08.2, FKPOC-1579)
 
 ### KOMF-FR-02 — Hantera ersättningar
 
