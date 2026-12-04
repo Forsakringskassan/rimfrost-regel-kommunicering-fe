@@ -55,8 +55,7 @@ describe("Kommunicering", () => {
     const wrapper = montera();
     await flushPromises();
 
-    expect(wrapper.text()).toContain("Kön");
-    expect(wrapper.text()).toContain("Kvinna");
+    expect(wrapper.text()).toMatch(/Kön\s*Kvinna/);
   });
 
   it("shows Man for kön MAN", async () => {
@@ -68,7 +67,7 @@ describe("Kommunicering", () => {
     const wrapper = montera();
     await flushPromises();
 
-    expect(wrapper.text()).toContain("Man");
+    expect(wrapper.text()).toMatch(/Kön\s*Man/);
     expect(wrapper.text()).not.toContain("Kvinna");
   });
 

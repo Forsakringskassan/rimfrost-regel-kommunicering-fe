@@ -35,8 +35,8 @@ handläggarportalen.
 - **KOMF-FR-01.6** Handläggaren ska kunna öppna en hjälptext som beskriver uppgiften.
 - **KOMF-FR-01.7** Alla kund- och sakuppgifter som BFF:en returnerar ska visas: kundens namn och
   kön samt ersättningarnas uppgifter enligt KOMF-FR-01.2. Tekniska identifierare
-  (`handlaggning_id`, `ersattning_id`) visas inte. Ett fält som BFF:en inte skickar utelämnas i
-  stället för att visas tomt. (DBG-FR-05.1, FKPOC-1578)
+  (`handlaggning_id`, `ersattning_id`) visas inte. Ett kundfält (namn, kön) som BFF:en inte
+  skickar utelämnas i stället för att visas tomt. (DBG-FR-05.1, FKPOC-1578)
 
 ### KOMF-FR-02 — Hantera ersättningar
 
