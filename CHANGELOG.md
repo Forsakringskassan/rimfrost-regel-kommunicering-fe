@@ -2,6 +2,32 @@
 
 Changelog of rimfrost-regel-kommunicering-fe.
 
+## 0.0.3 (2026-12-08)
+
+### Bug Fixes
+
+-  address review comments (FKPOC-1579) ([7ee94](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/7ee947150259a3c) LisaWedin_Ductus)  
+-  try the task again on 403 right after tilldelning (FKPOC-1579) ([42931](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/429314c87ae2948) LisaWedin_Ductus)  
+-  address review comments (FKPOC-1578) ([c0e8a](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/c0e8aec653fa80c) LisaWedin_Ductus)  
+-  show the kund's kön sent by the BFF (FKPOC-1578) ([2246e](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/2246e9ea211cc8e) LisaWedin_Ductus)  
+
+### Dependency updates
+
+- update dependency @vue/test-utils to ^2.6.0 (#7) ([b3cc0](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/b3cc0a1261c29a2) renovate[bot])  
+- update forsakringskassan/.github digest to 1c8b290 (#6) ([da2e5](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/da2e5f7db58bac1) renovate[bot])  
+- update dependency @vitejs/plugin-vue to ^6.0.10 (#3) ([1723b](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/1723b1b6ec46326) renovate[bot])  
+### Other changes
+
+**Merge branch 'fix/FKPOC-1578-visa-kundens-kon' into fix/FKPOC-1579-forsok-igen-vid-403**
+
+* # Conflicts: 
+* #	docs/krav.md 
+
+[5c021](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/5c021c64fa0a180) LisaWedin_Ductus *2026-12-07 13:30:51*
+
+
+## rimfrost-1_3 (2026-11-24)
+
 ## 0.0.2 (2026-11-24)
 
 ### Bug Fixes
