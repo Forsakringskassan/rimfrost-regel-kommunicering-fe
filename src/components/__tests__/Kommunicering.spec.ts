@@ -1,4 +1,5 @@
 import { flushPromises } from "@vue/test-utils";
+import { FLoader } from "@fkui/vue";
 import { describe, expect, it, vi } from "vitest";
 import { useKommuniceringStore } from "../../stores/KommuniceringStore";
 import {
@@ -160,6 +161,35 @@ describe("Kommunicering", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(wrapper.text()).toContain("Ingen handläggning angiven");
     expect(wrapper.find("form").exists()).toBe(false);
+  });
+
+  it("waits out a 403 right after tilldelning and shows the task without an error (KOMF-FR-01.8)", async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchMock = stubFetch(
+        mockResponse({ ok: false, status: 403 }),
+        mockResponse({ body: underlag() }),
+      );
+      const wrapper = montera();
+      await vi.advanceTimersByTimeAsync(0);
+
+      expect(useKommuniceringStore().loading).toBe(true);
+      expect(wrapper.findAllComponents(FLoader).some((loader) => loader.props("show"))).toBe(
+        true,
+      );
+      expect(wrapper.text()).not.toContain("behörighet");
+      expect(knapp(wrapper, "Spara")).toBeUndefined();
+
+      await vi.advanceTimersByTimeAsync(500);
+      await flushPromises();
+
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(wrapper.text()).not.toContain("behörighet");
+      expect(wrapper.text()).toContain("Vård av husdjur");
+      expect(knapp(wrapper, "Spara")).toBeDefined();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("offers no form when the load fails", async () => {
