@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { useKommuniceringStore } from "../../stores/KommuniceringStore";
 import { KlarmarkeraResultat } from "../../types";
-import { fetchKommunicering } from "../fetchKommunicering";
+import { VANTETIDER_VID_403_MS, fetchKommunicering } from "../fetchKommunicering";
 import { fetchUppgiftsbeskrivning } from "../fetchUppgiftsbeskrivning";
 import { klarmarkeraKommunicering } from "../klarmarkeraKommunicering";
 import { registreraKommuniceringsutfall } from "../registreraKommuniceringsutfall";
@@ -58,6 +58,95 @@ describe("fetchKommunicering", () => {
 
     expect(await fetchKommunicering(HANDLAGGNING_ID)).toBeNull();
     expect(useKommuniceringStore().error).toContain("behörighet");
+  });
+
+  it("reports 401 at once, without trying again", async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchMock = stubFetch(mockResponse({ ok: false, status: 401 }));
+
+      expect(await fetchKommunicering(HANDLAGGNING_ID)).toBeNull();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(useKommuniceringStore().error).toContain("behörighet");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  describe("403 right after a tilldelning (KOMF-FR-01.8)", () => {
+    const forbidden = () => mockResponse({ ok: false, status: 403 });
+
+    it("tries again with rising waits and loads once the 403 clears", async () => {
+      vi.useFakeTimers();
+      try {
+        const fetchMock = stubFetch(forbidden(), forbidden(), mockResponse({ body: underlag() }));
+        const store = useKommuniceringStore();
+
+        const pending = fetchKommunicering(HANDLAGGNING_ID);
+        await vi.advanceTimersByTimeAsync(499);
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+        expect(store.loading).toBe(true);
+        expect(store.error).toBeNull();
+
+        await vi.advanceTimersByTimeAsync(1);
+        expect(fetchMock).toHaveBeenCalledTimes(2);
+
+        await vi.advanceTimersByTimeAsync(999);
+        expect(fetchMock).toHaveBeenCalledTimes(2);
+        await vi.advanceTimersByTimeAsync(1);
+
+        const data = await pending;
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+        expect(data?.ersattningar).toHaveLength(1);
+        expect(store.error).toBeNull();
+        expect(store.loading).toBe(false);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("shows the behörighet message when the 403 lasts the full 10 s", async () => {
+      vi.useFakeTimers();
+      try {
+        const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(forbidden()));
+        vi.stubGlobal("fetch", fetchMock);
+        const store = useKommuniceringStore();
+
+        const pending = fetchKommunicering(HANDLAGGNING_ID);
+        await vi.advanceTimersByTimeAsync(9_999);
+        expect(store.error).toBeNull();
+        expect(store.loading).toBe(true);
+
+        await vi.advanceTimersByTimeAsync(1);
+        expect(await pending).toBeNull();
+        expect(fetchMock).toHaveBeenCalledTimes(1 + VANTETIDER_VID_403_MS.length);
+        expect(store.error).toContain("behörighet");
+        expect(store.loading).toBe(false);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("stops trying and leaves the store alone when the load is superseded", async () => {
+      vi.useFakeTimers();
+      try {
+        const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(forbidden()));
+        vi.stubGlobal("fetch", fetchMock);
+        const controller = new AbortController();
+        const store = useKommuniceringStore();
+
+        const pending = fetchKommunicering(HANDLAGGNING_ID, controller.signal);
+        await vi.advanceTimersByTimeAsync(0);
+        controller.abort();
+
+        expect(await pending).toBeNull();
+        await vi.advanceTimersByTimeAsync(10_000);
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+        expect(store.error).toBeNull();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
   });
 
   it("returns null and sets an error when the BFF fails", async () => {
