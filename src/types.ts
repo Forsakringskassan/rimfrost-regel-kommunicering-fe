@@ -1,7 +1,6 @@
 /*
- * Mirrors the schemas in rimfrost-regel-kommunicering-openapi, which the BFF
- * passes through unchanged. Snake case is the spec's, except `ersattningId` on
- * UpdateErsattning, which the spec spells in camel case.
+ * Mirrors the schemas in rimfrost-regel-kommunicering-bff-openapi, the BFF's
+ * own API. Every property there is camel case.
  */
 
 export const Beslutsutfall = {
@@ -19,9 +18,9 @@ export interface Kund {
 }
 
 export interface Ersattning {
-  ersattning_id: string;
+  ersattningId: string;
   ersattningstyp: string;
-  omfattning_procent: number;
+  omfattningProcent: number;
   belopp: number;
   berakningsgrund: number;
   /** Always set by the BFF; tillRad falls back to FU should it ever be missing. */
@@ -34,14 +33,14 @@ export interface Ersattning {
 }
 
 export interface GetDataResponse {
-  handlaggning_id: string;
+  handlaggningId: string;
   kund: Kund;
   ersattningar: Ersattning[];
 }
 
 export interface UpdateErsattning {
   ersattningId: string;
-  omfattning_procent: number;
+  omfattningProcent: number;
   belopp: number;
   berakningsgrund: number;
   beslutsutfall: Beslutsutfall;

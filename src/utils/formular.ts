@@ -10,9 +10,9 @@ import { Beslutsutfall } from "../types";
 /** Ersättning from the BFF → one editable row. */
 export function tillRad(ersattning: Ersattning): ErsattningRad {
   return {
-    ersattningId: ersattning.ersattning_id,
+    ersattningId: ersattning.ersattningId,
     ersattningstyp: ersattning.ersattningstyp,
-    omfattningProcent: String(ersattning.omfattning_procent),
+    omfattningProcent: String(ersattning.omfattningProcent),
     belopp: String(ersattning.belopp),
     berakningsgrund: String(ersattning.berakningsgrund),
     from: ersattning.from,
@@ -35,7 +35,7 @@ export function tillUpdateErsattning(rad: ErsattningRad): UpdateErsattning {
   const avslagsanledning = rad.avslagsanledning.trim();
   return {
     ersattningId: rad.ersattningId,
-    omfattning_procent: Number.parseInt(rad.omfattningProcent.trim(), 10),
+    omfattningProcent: Number.parseInt(rad.omfattningProcent.trim(), 10),
     belopp: Number.parseInt(rad.belopp.trim(), 10),
     berakningsgrund: Number.parseInt(rad.berakningsgrund.trim(), 10),
     beslutsutfall: rad.beslutsutfall,

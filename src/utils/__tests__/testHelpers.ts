@@ -6,6 +6,7 @@ import Kommunicering from "../../components/Kommunicering.vue";
 import type { Ersattning, GetDataResponse, KommuniceringFormular } from "../../types";
 
 export const HANDLAGGNING_ID = "11111111-2222-3333-4444-555555555555";
+export const ERSATTNING_ID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
 
 interface MockResponseOptions {
   ok?: boolean;
@@ -57,12 +58,11 @@ export function anropsBody(fetchMock: ReturnType<typeof stubFetch>, index: numbe
 
 export function ersattning(overrides: Partial<Ersattning> = {}): Ersattning {
   return {
-    ersattning_id: "e-1",
+    ersattningId: ERSATTNING_ID,
     ersattningstyp: "Vård av husdjur",
-    omfattning_procent: 100,
+    omfattningProcent: 100,
     belopp: 1200,
     berakningsgrund: 400,
-    beslutsutfall: null,
     avslagsanledning: null,
     from: "2026-10-01",
     tom: "2026-10-03",
@@ -72,7 +72,7 @@ export function ersattning(overrides: Partial<Ersattning> = {}): Ersattning {
 
 export function underlag(ersattningar: Ersattning[] = [ersattning()]): GetDataResponse {
   return {
-    handlaggning_id: HANDLAGGNING_ID,
+    handlaggningId: HANDLAGGNING_ID,
     kund: { fornamn: "Test", efternamn: "Testsson", kon: "KVINNA" },
     ersattningar,
   };
@@ -85,7 +85,7 @@ export function giltigtFormular(
   return {
     ersattningar: [
       {
-        ersattningId: "e-1",
+        ersattningId: ERSATTNING_ID,
         ersattningstyp: "Vård av husdjur",
         omfattningProcent: "100",
         belopp: "1200",
