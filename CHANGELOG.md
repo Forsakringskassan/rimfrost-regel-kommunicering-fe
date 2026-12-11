@@ -2,6 +2,16 @@
 
 Changelog of rimfrost-regel-kommunicering-fe.
 
+## 0.0.4 (2026-12-11)
+
+### Bug Fixes
+
+-  Adapt api types to bff openapi ([aaed0](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/aaed05dd679d946) Lars Persson)  
+
+### Dependency updates
+
+- update dependency vue-tsc to ^3.4.1 (#11) ([a4237](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/a42376ab8c731a9) renovate[bot])  
+- update dependency @vitejs/plugin-vue to ^6.1.1 (#10) ([b84f7](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/b84f79a75da34df) renovate[bot])  
 ## 0.0.3 (2026-12-08)
 
 ### Bug Fixes
