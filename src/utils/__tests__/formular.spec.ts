@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { tillPatchRequest, tillRad } from "../formular";
-import { ersattning, giltigtFormular } from "./testHelpers";
+import { ERSATTNING_ID, ersattning, giltigtFormular } from "./testHelpers";
 
 describe("tillRad", () => {
   it("turns numbers into the strings the fields bind and null into empty", () => {
     expect(tillRad(ersattning())).toEqual({
-      ersattningId: "e-1",
+      ersattningId: ERSATTNING_ID,
       ersattningstyp: "Vård av husdjur",
       omfattningProcent: "100",
       belopp: "1200",
@@ -34,8 +34,8 @@ describe("tillPatchRequest", () => {
     expect(tillPatchRequest(giltigtFormular())).toEqual({
       ersattningar: [
         {
-          ersattningId: "e-1",
-          omfattning_procent: 100,
+          ersattningId: ERSATTNING_ID,
+          omfattningProcent: 100,
           belopp: 1200,
           berakningsgrund: 400,
           beslutsutfall: "JA",

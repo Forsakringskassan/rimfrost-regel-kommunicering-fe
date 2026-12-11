@@ -3,6 +3,7 @@ import { FLoader } from "@fkui/vue";
 import { describe, expect, it, vi } from "vitest";
 import { useKommuniceringStore } from "../../stores/KommuniceringStore";
 import {
+  ERSATTNING_ID,
   HANDLAGGNING_ID,
   anropsBody,
   anropsToken,
@@ -18,7 +19,7 @@ import {
 type Wrapper = ReturnType<typeof montera>;
 
 function falt(wrapper: Wrapper, namn: string) {
-  return wrapper.find(`[name="${namn}-e-1"]`);
+  return wrapper.find(`[name="${namn}-${ERSATTNING_ID}"]`);
 }
 
 async function valjUtfall(wrapper: Wrapper, value: string) {
@@ -350,7 +351,7 @@ describe("Kommunicering", () => {
 
     expect(fetchMock.mock.calls[1][0]).toBe(`http://bff.test/api/task/${HANDLAGGNING_ID}`);
     expect(anropsBody(fetchMock, 1)).toMatchObject({
-      ersattningar: [{ ersattningId: "e-1", belopp: 900, beslutsutfall: "FU" }],
+      ersattningar: [{ ersattningId: ERSATTNING_ID, belopp: 900, beslutsutfall: "FU" }],
       motivering: "Inget nytt från kunden.",
     });
     expect(wrapper.text()).toContain("Uppgifterna är sparade");
