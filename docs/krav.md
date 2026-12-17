@@ -111,11 +111,13 @@ handläggarportalen.
 ### KOMF-NFR-03 — FKUI-version och delade beroenden
 
 - **KOMF-NFR-03.1** Mikrofrontenden ska ange alla `@fkui/*`-paket med exakt samma version som
-  handläggarportalen (i dag `6.65.0`) och `vue` `^3.5.40`. En nyare FKUI här än i portalen kan
-  vinna singleton-valet och ersätta portalens `@fkui/vue` för alla mikrofrontends.
+  handläggarportalen (i dag `6.65.0`) och `vue` `^3.5.40`. Versionen får aldrig ligga före
+  portalens: en nyare FKUI här kan vinna singleton-valet och ersätta portalens `@fkui/vue` för
+  alla mikrofrontends. FKUI uppgraderas därför i portalen först.
 - **KOMF-NFR-03.2** Module federation-konfigurationen ska dela `vue`, `@fkui/vue`,
-  `@fkui/logic` och `pinia` som singleton utan `requiredVersion`. Versionen styrs av
-  package.json, så en andra kopia i konfigurationen kan inte glida isär vid uppgraderingar.
+  `@fkui/logic` och `pinia` som singleton utan `requiredVersion`. Pluginet härleder då
+  `requiredVersion` som `^<installerad version>` från låsfilen, så versionen styrs av
+  package.json och package-lock.json, och en andra kopia i konfigurationen kan inte glida isär.
 
 ---
 

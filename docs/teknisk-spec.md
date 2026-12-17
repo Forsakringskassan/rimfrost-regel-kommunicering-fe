@@ -109,6 +109,15 @@ loadShare-proxy för `@fkui/logic` fyller i exporterna först efter share-förha
 `@fkui/vue` läser `TranslationService.provider` redan när modulen laddas. Versionen ska därför
 uppgraderas samtidigt i portalen och alla remotes, aldrig i en remote för sig.
 
+### Version av FKUI
+
+Alla `@fkui/*`-paket är pinnade till exakt samma version som `rimfrost-portal-handlaggare`
+(6.65.0), och `vue` till `^3.5.40` (KOMF-NFR-03, FKPOC-1649). `@fkui/vue` och `@fkui/logic`
+delas som singleton, och utan `requiredVersion` härleder `@module-federation/vite` kravet som
+`^<installerad version>`. En nyare FKUI här än i portalen kan därför vinna singleton-valet och
+ersätta portalens `@fkui/vue` för alla mikrofrontends. Låsfilen hade 6.66.1 före FKPOC-1649.
+FKUI uppgraderas i portalen först och i remotes därefter.
+
 ### Validering i två lager
 
 `FValidationForm` sväljer en inskickning som inte validerar, och visar inget alls om portalens
