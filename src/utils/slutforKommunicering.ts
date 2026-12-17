@@ -12,7 +12,7 @@ import type { KommuniceringFormular } from "../types";
  * `done` acts on what is registered, so completing without saving first would
  * act on something other than what the handläggare sees. The save is skipped
  * when the store knows the form is already saved; any edit since then has
- * cleared `sparad`. The kommuniceringsutfall is always sent: GetDataResponse
+ * cleared `sparad`. The kommuniceringsutfall is always sent: GetTaskResponse
  * does not carry it, so the app cannot know whether one is already registered,
  * and `done` answers 422 without one. A failed step stops the sequence with
  * its own message set.

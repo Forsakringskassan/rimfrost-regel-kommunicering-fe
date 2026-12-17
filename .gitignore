@@ -28,3 +28,6 @@ coverage
 .__mf__temp*
 
 .env
+
+# Generated from the BFF contract (npm run generate:api)
+src/generated/

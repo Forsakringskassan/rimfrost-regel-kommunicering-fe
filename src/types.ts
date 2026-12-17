@@ -1,89 +1,39 @@
 /*
- * Mirrors the schemas in rimfrost-regel-kommunicering-bff-openapi, the BFF's
- * own API. Every property there is camel case.
+ * The BFF contract comes from rimfrost-regel-kommunicering-bff-openapi (npm run generate:api) and
+ * is exported here with readable names. The FE's own form types follow further down.
  */
+import type { components } from "./generated/bff";
 
+type Schemas = components["schemas"];
+
+export type GetTaskResponse = Schemas["GetTaskResponse"];
+export type Kund = Schemas["Kund"];
+export type Ersattning = Schemas["Ersattning"];
+export type UpdateErsattning = Schemas["UpdateErsattning"];
+/** Body of PATCH /api/task/{handlaggningId}. */
+export type PatchTaskRequest = Schemas["PatchTaskRequest"];
+/** Body of PATCH /api/task/{handlaggningId}/kommuniceringsutfall. */
+export type PatchKommuniceringsutfallRequest = Schemas["PatchKommuniceringsutfallRequest"];
+export type GetUppgiftsbeskrivningResponse = Schemas["GetUppgiftsbeskrivningResponse"];
+
+// Values for code that needs them at runtime; satisfies keeps them in step with the contract.
+export type Beslutsutfall = Schemas["Beslutsutfall"];
 export const Beslutsutfall = {
   JA: "JA",
   NEJ: "NEJ",
   FU: "FU",
-} as const;
-
-export type Beslutsutfall = (typeof Beslutsutfall)[keyof typeof Beslutsutfall];
-
-export interface Kund {
-  fornamn?: string;
-  efternamn?: string;
-  kon?: "MAN" | "KVINNA";
-}
-
-export interface Ersattning {
-  ersattningId: string;
-  ersattningstyp: string;
-  omfattningProcent: number;
-  belopp: number;
-  berakningsgrund: number;
-  /** Always set by the BFF; tillRad falls back to FU should it ever be missing. */
-  beslutsutfall?: Beslutsutfall | null;
-  avslagsanledning?: string | null;
-  /** ISO date, YYYY-MM-DD. */
-  from: string;
-  /** ISO date, YYYY-MM-DD. */
-  tom: string;
-}
-
-export interface GetDataResponse {
-  handlaggningId: string;
-  kund: Kund;
-  ersattningar: Ersattning[];
-}
-
-export interface UpdateErsattning {
-  ersattningId: string;
-  omfattningProcent: number;
-  belopp: number;
-  berakningsgrund: number;
-  beslutsutfall: Beslutsutfall;
-  avslagsanledning: string | null;
-  from: string;
-  tom: string;
-}
+} as const satisfies Record<Beslutsutfall, Beslutsutfall>;
 
 /**
- * Body of PATCH /api/task/{handlaggningId}. The BFF adds nothing; it forwards
- * the body as it is.
+ * The rule service answers `done` with 422 until one is registered.
+ * AccepteratBestridande gives the regel's utfall NEJ, the other two JA.
  */
-export interface PatchTaskRequest {
-  ersattningar: UpdateErsattning[];
-  motivering: string;
-}
-
-/**
- * Mirrors `Kommuniceringsutfall` in
- * rimfrost-framework-regel-kommuniceringsutfall-openapi. The rule service
- * answers `done` with 422 until one is registered. AccepteratBestridande gives
- * the regel's utfall NEJ, the other two JA.
- */
+export type Kommuniceringsutfall = Schemas["Kommuniceringsutfall"];
 export const Kommuniceringsutfall = {
   NEKAT_BESTRIDANDE: "NekatBestridande",
   ACCEPTERAT_BESTRIDANDE: "AccepteratBestridande",
   KUND_ACCEPTERAT: "KundAccepterat",
-} as const;
-
-export type Kommuniceringsutfall = (typeof Kommuniceringsutfall)[keyof typeof Kommuniceringsutfall];
-
-/** Body of PATCH /api/task/{handlaggningId}/kommuniceringsutfall. */
-export interface PatchKommuniceringsutfallRequest {
-  utfall: Kommuniceringsutfall;
-}
-
-/**
- * Mirrors `GetUtokadUppgiftsbeskrivningResponse` in
- * rimfrost-framework-regel-oul-openapi.
- */
-export interface UppgiftsbeskrivningResponse {
-  beskrivning?: string;
-}
+} as const satisfies Record<string, Kommuniceringsutfall>;
 
 /**
  * One ersättning as the form edits it. Numbers and dates are kept as the
