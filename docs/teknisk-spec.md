@@ -18,7 +18,7 @@ src/
 ├── config/validation.ts             # Registrerar FKUI:s validerare
 ├── stores/KommuniceringStore.ts     # Pinia: kund, fel-, ladd- och sparstatus
 ├── meddelanden.ts                   # Texter som flera vägar delar
-├── types.ts                         # Domänmodell speglad från OpenAPI-specen + formulärmodell
+├── types.ts                         # Genererade typer från BFF:ens kontrakt med läsbara namn + formulärmodell
 └── utils/
     ├── bffClient.ts                 # Bas-url och JSON-kontrakt
     ├── bearerToken.ts               # Läser portalens token
@@ -48,11 +48,14 @@ remoten kan läsa portalens token från äldre portaler som inte skickar `author
 
 ## API
 
+Kontraktet finns i `rimfrost-regel-kommunicering-bff-openapi`. Typerna genereras från det
+med `npm run generate:api`.
+
 Alla anrop skickas med `Authorization: Bearer …`.
 
 | Metod | Sökväg | Body | Beskrivning |
 |---|---|---|---|
-| GET | `/api/task/{handlaggningId}` | | Hämtar `GetDataResponse` |
+| GET | `/api/task/{handlaggningId}` | | Hämtar `GetTaskResponse` |
 | PATCH | `/api/task/{handlaggningId}` | `{ersattningar: UpdateErsattning[], motivering}` | Svarar 204 |
 | PATCH | `/api/task/{handlaggningId}/kommuniceringsutfall` | `{utfall: Kommuniceringsutfall}` | Svarar 204 |
 | POST | `/api/task/{handlaggningId}/done` | Ingen body | Svarar 204, 422 utan registrerat kommuniceringsutfall |
@@ -67,7 +70,7 @@ uppgiftskommentaren skriver samma fält.
 `Kommuniceringsutfall` kommer från `rimfrost-framework-regel-kommuniceringsutfall-openapi`:
 `KundAccepterat`, `AccepteratBestridande` och `NekatBestridande`. Regeltjänsten sparar det som
 uppgiftens regelutfall, `NEJ` för `AccepteratBestridande` och annars `JA`, och `done` kräver att
-ett regelutfall finns. `GetDataResponse` innehåller det inte, så formuläret börjar alltid utan
+ett regelutfall finns. `GetTaskResponse` innehåller det inte, så formuläret börjar alltid utan
 utfall och `slutforKommunicering` skickar det alltid före `done`.
 
 ### PATCH skriver om hela ersättningen
@@ -160,6 +163,6 @@ komponenttester som monterar `Kommunicering` med `@vue/test-utils`.
 | `FU` visas som "FU"; betydelsen är inte dokumenterad i `Beslutsutfall` | Bekräfta etiketten med verksamheten |
 | Statuskoder som 404 och 422 från regeltjänsten visas som generellt fel | Ge egna meddelanden om handläggarna behöver skilja på dem |
 | Mellan `PATCH`, `PATCH .../kommuniceringsutfall` och `POST .../done` finns fönster där en del är sparad men uppgiften inte slutförd | Bedöm om ramverket bör erbjuda ett kombinerat anrop |
-| Kommuniceringsutfallet finns inte i `GetDataResponse`, så ett redan registrerat utfall visas inte | Lägg till det i regelns GET-svar |
+| Kommuniceringsutfallet finns inte i `GetTaskResponse`, så ett redan registrerat utfall visas inte | Lägg till det i regelns GET-svar |
 | Etiketterna för kommuniceringsutfallen är formulerade här, inte i specen | Bekräfta dem med verksamheten |
 | Datum matas in som text (`ÅÅÅÅ-MM-DD`) | Byt till `FDatepickerField` om handläggarna önskar |

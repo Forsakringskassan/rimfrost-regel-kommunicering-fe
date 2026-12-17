@@ -13,8 +13,10 @@ export type UpdateErsattning = Schemas["UpdateErsattning"];
 /** Body of PATCH /api/task/{handlaggningId}. */
 export type PatchTaskRequest = Schemas["PatchTaskRequest"];
 /** Body of PATCH /api/task/{handlaggningId}/kommuniceringsutfall. */
-export type PatchKommuniceringsutfallRequest = Schemas["PatchKommuniceringsutfallRequest"];
-export type GetUppgiftsbeskrivningResponse = Schemas["GetUppgiftsbeskrivningResponse"];
+export type PatchKommuniceringsutfallRequest =
+  Schemas["PatchKommuniceringsutfallRequest"];
+export type GetUppgiftsbeskrivningResponse =
+  Schemas["GetUppgiftsbeskrivningResponse"];
 
 // Values for code that needs them at runtime; satisfies keeps them in step with the contract.
 export type Beslutsutfall = Schemas["Beslutsutfall"];
@@ -57,7 +59,7 @@ export interface KommuniceringFormular {
   ersattningar: ErsattningRad[];
   motivering: string;
   /**
-   * Empty until the handläggare has picked one. GetDataResponse does not carry
+   * Empty until the handläggare has picked one. GetTaskResponse does not carry
    * it, so it always starts empty.
    */
   kommuniceringsutfall: Kommuniceringsutfall | "";
