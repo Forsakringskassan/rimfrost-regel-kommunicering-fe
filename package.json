@@ -19,11 +19,11 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@fkui/date": "^6.24.0",
-    "@fkui/design": "^6.24.1",
-    "@fkui/logic": "^6.24.0",
-    "@fkui/theme-default": "^6.24.1",
-    "@fkui/vue": "^6.24.1",
+    "@fkui/date": "^7.0.0",
+    "@fkui/design": "^7.0.0",
+    "@fkui/logic": "^7.0.0",
+    "@fkui/theme-default": "^7.0.0",
+    "@fkui/vue": "^7.0.0",
     "pinia": "^3.0.4",
     "vue": "^3.5.24"
   },
