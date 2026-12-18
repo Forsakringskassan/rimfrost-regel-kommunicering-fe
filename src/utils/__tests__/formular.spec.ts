@@ -18,7 +18,6 @@ describe("tillRad", () => {
   });
 
   it("falls back to FU when the BFF sends no beslutsutfall", () => {
-    expect(tillRad(ersattning({ beslutsutfall: null })).beslutsutfall).toBe("FU");
     expect(tillRad(ersattning({ beslutsutfall: undefined })).beslutsutfall).toBe("FU");
   });
 

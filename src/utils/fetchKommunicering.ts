@@ -1,7 +1,7 @@
 import { arObehorig, bffFetch, readJson, taskPath } from "./bffClient";
 import { useKommuniceringStore } from "../stores/KommuniceringStore";
 import { HAMTNING_MISSLYCKADES, OBEHORIG } from "../meddelanden";
-import type { GetDataResponse } from "../types";
+import type { GetTaskResponse } from "../types";
 
 /**
  * Waits before each new try after a 403, rising, 10 s in all between the tries
@@ -49,7 +49,7 @@ function vanta(ms: number, signal?: AbortSignal): Promise<void> {
 export async function fetchKommunicering(
   handlaggningId: string,
   signal?: AbortSignal,
-): Promise<GetDataResponse | null> {
+): Promise<GetTaskResponse | null> {
   const store = useKommuniceringStore();
   store.loading = true;
 
@@ -73,7 +73,7 @@ export async function fetchKommunicering(
       }
       return null;
     }
-    const data = await readJson<GetDataResponse>(response);
+    const data = await readJson<GetTaskResponse>(response);
     if (signal?.aborted) {
       return null;
     }

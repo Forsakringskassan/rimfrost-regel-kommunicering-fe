@@ -1,6 +1,6 @@
 import { bffFetch, readJson } from "./bffClient";
 import { useKommuniceringStore } from "../stores/KommuniceringStore";
-import type { UppgiftsbeskrivningResponse } from "../types";
+import type { GetUppgiftsbeskrivningResponse } from "../types";
 
 /** GET /api/uppgiftsbeskrivning — help text for the tooltip. */
 export async function fetchUppgiftsbeskrivning(): Promise<void> {
@@ -13,7 +13,7 @@ export async function fetchUppgiftsbeskrivning(): Promise<void> {
       method: "GET",
       headers: { Accept: "application/json" },
     });
-    const data = await readJson<UppgiftsbeskrivningResponse>(response);
+    const data = await readJson<GetUppgiftsbeskrivningResponse>(response);
     if (typeof data?.beskrivning !== "string") {
       throw new Error("Invalid response format from BFF");
     }

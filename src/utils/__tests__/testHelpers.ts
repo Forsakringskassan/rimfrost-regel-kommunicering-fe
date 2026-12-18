@@ -3,7 +3,7 @@ import { ValidationPlugin } from "@fkui/vue";
 import { getActivePinia } from "pinia";
 import { vi } from "vitest";
 import Kommunicering from "../../components/Kommunicering.vue";
-import type { Ersattning, GetDataResponse, KommuniceringFormular } from "../../types";
+import type { Ersattning, GetTaskResponse, KommuniceringFormular } from "../../types";
 
 export const HANDLAGGNING_ID = "11111111-2222-3333-4444-555555555555";
 export const ERSATTNING_ID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
@@ -70,7 +70,7 @@ export function ersattning(overrides: Partial<Ersattning> = {}): Ersattning {
   };
 }
 
-export function underlag(ersattningar: Ersattning[] = [ersattning()]): GetDataResponse {
+export function underlag(ersattningar: Ersattning[] = [ersattning()]): GetTaskResponse {
   return {
     handlaggningId: HANDLAGGNING_ID,
     kund: { fornamn: "Test", efternamn: "Testsson", kon: "KVINNA" },
