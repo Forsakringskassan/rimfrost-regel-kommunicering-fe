@@ -130,10 +130,6 @@ already saved, registers the kommuniceringsutfall, then completes. A failed step
 sequence before completion. The kommuniceringsutfall is not part of the GET response, so the
 form always starts without one and `Klarmarkera` always sends it.
 
-The BFF also has `PATCH /api/task/{handlaggningId}/uppgiftskommentar`. The app does not call it:
-the rule service already stores the motivering as the uppgift's kommentar, and that endpoint
-writes the same field.
-
 The PATCH rewrites every field on each ersättning, so all fields are sent back as the form holds
 them, and an avslagsanledning is sent only with `NEJ`.
 
