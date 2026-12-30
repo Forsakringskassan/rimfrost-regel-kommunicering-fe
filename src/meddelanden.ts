@@ -20,8 +20,7 @@ export const OBEHORIG =
 
 /**
  * Required by PATCH: the BFF answers 400 without it, and the rule service
- * stores it as the uppgift's kommentar. That is why the form has no separate
- * uppgiftskommentar: PATCH /uppgiftskommentar writes the same field.
+ * stores it as the uppgift's kommentar.
  */
 export const MOTIVERING_SAKNAS = "Fyll i en motivering.";
 

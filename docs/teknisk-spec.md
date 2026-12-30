@@ -61,10 +61,6 @@ Alla anrop skickas med `Authorization: Bearer …`.
 | POST | `/api/task/{handlaggningId}/done` | Ingen body | Svarar 204, 422 utan registrerat kommuniceringsutfall |
 | GET | `/api/uppgiftsbeskrivning` | | Hjälptext |
 
-BFF:ns `PATCH /api/task/{handlaggningId}/uppgiftskommentar` anropas inte. Regeltjänsten sparar
-redan motiveringen som uppgiftens kommentar vid `PATCH /api/task/{handlaggningId}`, och
-uppgiftskommentaren skriver samma fält.
-
 ### Kommuniceringsutfall
 
 `Kommuniceringsutfall` kommer från `rimfrost-framework-regel-kommuniceringsutfall-openapi`:
