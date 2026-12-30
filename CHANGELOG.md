@@ -2,6 +2,26 @@
 
 Changelog of rimfrost-regel-kommunicering-fe.
 
+## 0.1.0 (2026-12-30)
+
+### Features
+
+-  ta bort anteckningarna om PATCH uppgiftskommentar och höj BFF-kontraktet till 0.3.0 (FKPOC-1555) ([a5a7e](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/a5a7e7fa5145909) julolsso)  
+-  använd genererade typer från BFF:ens kontrakt i stället för handskrivna typer (FKPOC-1587) ([05bfc](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/05bfc3a60d5195a) julolsso)  
+-  pin FKUI to 6.65.0 and vue to ^3.5.40 (FKPOC-1649) ([9a5f9](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/9a5f947e16959b3) LisaWedin_Ductus)  
+
+### Bug Fixes
+
+-  **deps**  update @fkui packages to v6.66.1 (#20) ([ebd33](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/ebd3370fd9b21d2) renovate[bot])  
+-  address review comments (FKPOC-1649) ([e1ea9](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/e1ea912cc1055f3) LisaWedin_Ductus)  
+
+### Dependency updates
+
+- lock file maintenance (#15) ([2baa4](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/2baa473949007f4) renovate[bot])  
+- update forsakringskassan/.github digest to 28e041c (#14) ([22f1c](https://github.com/Forsakringskassan/rimfrost-regel-kommunicering-fe/commit/22f1cb67b319d4e) renovate[bot])  
+### Other changes
+
+
 ## 0.0.4 (2026-12-11)
 
 ### Bug Fixes
